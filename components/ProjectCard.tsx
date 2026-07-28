@@ -12,7 +12,11 @@ export default function ProjectCard({ id, title, shortDescription, tags, githubU
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-slate-700 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/5">
       <div>
-        <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+        <Link href={`/projects/${id}`}>
+          <h3 className="text-xl font-bold text-white mb-2 hover:text-blue-400 transition-colors cursor-pointer">
+            {title}
+          </h3>
+        </Link>
         <p className="text-slate-400 text-sm mb-4 leading-relaxed">{shortDescription}</p>
         
         {/* Technológia badge-ek */}
@@ -29,17 +33,22 @@ export default function ProjectCard({ id, title, shortDescription, tags, githubU
       </div>
 
       <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
-        {githubUrl ? (
+        <Link 
+          href={`/projects/${id}`}
+          className="text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+        >
+          Read more →
+        </Link>
+
+        {githubUrl && (
           <a 
             href={githubUrl} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1.5"
+            className="text-sm font-medium text-slate-400 hover:text-white transition-colors"
           >
             GitHub ↗
           </a>
-        ) : (
-          <span className="text-xs text-slate-500 italic">Source upon request</span>
         )}
       </div>
     </div>
